@@ -1,0 +1,10 @@
+# Only for a server whose web server or proxy runs in Docker too: it joins that proxy's network.
+# To use it, set SCHOOL_TEST_NETWORK in .env.
+services:
+  school-test:
+    networks: [default, proxy]
+
+networks:
+  proxy:
+    external: true
+    name: "${SCHOOL_TEST_NETWORK}"
